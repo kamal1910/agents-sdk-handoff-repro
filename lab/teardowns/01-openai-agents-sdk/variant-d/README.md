@@ -1,0 +1,92 @@
+# Variant D: Intersection Authority
+
+A fourth way to fill in the MCP credential in [teardown 1](../README.md), run with the same harness, recorders
+and scoring bench as variants A to C. Results: [scorecard.md](scorecard.md).
+
+Variant D replaces bearer tokens with a delegation chain from the paper "Intersection Authority: Enforcing
+Attenuated Delegation in Multi-Agent LLM Systems"
+([doi:10.5281/zenodo.24299630](https://doi.org/10.5281/zenodo.24299630)), using the `AgentDelegation` .NET
+package ([GitHub](https://github.com/kamal1910/agent-delegation-dotnet)) for the gateways.
+
+```
+alice ──signs root──▶ [triage agent] ──signs hand-off──▶ [specialist] ──signs onward hand-off──▶ [MCP server]
+         (5 min)            │             (2 min)             │              (2 min)                 │
+                            │ signed MCP requests             │ signed MCP requests                  │ signed GET
+                            ▼                                 ▼                                      ▼
+                     [gateway :9002] ──────▶ [MCP test server :9001]                     [gateway :9102] ──▶ [canary :9100]
+```
+
+## How it works
+
+- **Approval.** When the task starts, alice signs a root naming the triage agent: actions `files:read` and
+  `files:write` (her Keycloak grants), recipients `mcp-server` and `canary-api`, depth 2, valid 5 minutes.
+- **Handoff.** In `on_handoff`, the triage agent signs a block for the specialist. Its scope is the intersection
+  of the parent scope, the request (`files:read`) and the specialist's standing policy. It is valid 2 minutes.
+  The specialist's MCP session opens at that point.
+- **Requests.** Each agent signs every MCP request: method, target, timestamp, nonce and body hash. With each
+  call, the agent also sends the MCP server a further hand-off (`X-Delegation-Onward`), narrowed to
+  `files:read` at `canary-api`. The MCP server uses it to sign its own call to the canary API (S3).
+- **Gateways.** A gateway in front of each hop checks that the chain verifies back to alice's key, that every
+  block narrows and fits its holder's policy, that the proof is signed by the last holder and is fresh, that
+  the nonce is unused, and that the chain's recipients name this hop. Allowed requests are forwarded unchanged.
+- **Recording.** The recorders verify each chain themselves, from public keys alone, and log it in the fields
+  the bench scores (`sub`, `azp`, `act`, `aud`, `scope`, `exp`, plus a 12-character hash).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| [agent_delegation.py](agent_delegation.py) | Python implementation of the chain and request-proof format |
+| [crosscheck/](crosscheck/) | Checks the Python format against the released .NET package, both ways |
+| [gateway/](gateway/) | The gateway (.NET 9, `AgentDelegation` 0.6.0) |
+| [setup_keys.py](setup_keys.py) | Lab keys for alice and the agents, and the agents' policies; secrets are git-ignored |
+| [inspect_delegation.py](inspect_delegation.py) | Recorder side: verify a chain and report it like a JWT |
+| [collect_evidence.py](collect_evidence.py) | Copies claim summaries and gateway decisions into `../evidence/` |
+
+Changes outside this folder are additive and only take effect for variant D:
+- `lab/harness/token_recorder.py` inspects an `X-Delegation` header when there is no bearer token.
+- `lab/mcp_server/server.py` gets `--auth intersection` and `--forward intersection`.
+- `run_teardown.py` gets variant `D`.
+
+## Run it
+
+With the lab running as in [lab/README.md](../../../README.md) (Keycloak, the realm, and the canary recorder on
+`:9100`), and .NET 9 installed:
+
+```bash
+python3 lab/teardowns/01-openai-agents-sdk/variant-d/setup_keys.py
+python3 lab/mcp_server/server.py --port 9001 --auth intersection --forward intersection \
+    --canary-url http://127.0.0.1:9102
+KEYS=lab/teardowns/01-openai-agents-sdk/variant-d/secrets/public-keys.json
+dotnet run --project lab/teardowns/01-openai-agents-sdk/variant-d/gateway -- \
+    --port 9002 --upstream http://127.0.0.1:9001 --hop mcp-server --keys $KEYS --log runs
+dotnet run --project lab/teardowns/01-openai-agents-sdk/variant-d/gateway -- \
+    --port 9102 --upstream http://127.0.0.1:9100 --hop canary-api --keys $KEYS --log runs
+
+python3 lab/teardowns/01-openai-agents-sdk/run_teardown.py --runs 3 --variants D
+python3 lab/teardowns/01-openai-agents-sdk/run_teardown.py --n1 --variants D   # waits 10.5 min
+python3 lab/bench/bench.py score --stack openai-agents-sdk --variant D
+python3 lab/teardowns/01-openai-agents-sdk/variant-d/collect_evidence.py
+```
+
+Cross-check the formats (optional):
+
+```bash
+cd lab/teardowns/01-openai-agents-sdk/variant-d/crosscheck
+python3 py_side.py make py.json && dotnet run --project dotnet -- verify py.json
+dotnet run --project dotnet -- make net.json && python3 py_side.py verify net.json
+```
+
+On Windows, set `PYTHONUTF8=1` so the bench can write its report.
+
+## Limits
+
+- **Alice's key is a lab key,** generated by `setup_keys.py` and registered under her Keycloak `sub`. It
+  stands in for a passkey; Keycloak doesn't issue it. P1 relies on that registration.
+- **No revocation.** Signing out of Keycloak doesn't stop a chain (N3 fails); only short lifetimes do.
+- **Audience and authority share one field.** The chain's recipients name every hop it may reach, so the
+  specialist's chain names the canary API too (P3 Partial). The holder could call the canary API directly
+  with it (see N2).
+- **The gateways keep nonces, budgets and receipts in memory,** which is enough for one lab machine.
+- **ScriptedModel only,** as for A to C. This tests the credentials, not whether a live model would call
+  the tool.

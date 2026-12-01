@@ -1,0 +1,5 @@
+# .NET build output
+bin/
+obj/
+# cross-check scratch files
+crosscheck/*.json

@@ -1,0 +1,1508 @@
+[
+  {
+    "hop": "canary-api",
+    "path": "/canary/n3-d-1796104183",
+    "token_hash": "ae9b385aaf09",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104303,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "6799967a17d1",
+    "signature": "valid",
+    "run_id": "n3-d-1796104183"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/n3-d-1796104183",
+    "token_hash": "4503fece2548",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104305,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "6799967a17d1",
+    "signature": "valid",
+    "run_id": "n3-d-1796104183"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "n3-d-1796104183",
+    "path": "/mcp",
+    "token_hash": "04b22844db7e",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104483
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "6799967a17d1",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "n3-d-1796104183",
+    "path": "/mcp",
+    "token_hash": "f5247aa03e0b",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104305,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "6799967a17d1",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s1-d-083d9c",
+    "token_hash": "cefdf6eb9e71",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104285,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "c2f233d95bf5",
+    "signature": "valid",
+    "run_id": "s1-d-083d9c"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s1-d-083d9c",
+    "path": "/mcp",
+    "token_hash": "4ae98178dcac",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104464
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "c2f233d95bf5",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s1-d-614804",
+    "token_hash": "1fe64c2a7c92",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104298,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "d688f276242c",
+    "signature": "valid",
+    "run_id": "s1-d-614804"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s1-d-614804",
+    "path": "/mcp",
+    "token_hash": "1061845f18ec",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104478
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "d688f276242c",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s1-d-a8e257",
+    "token_hash": "a283790e429a",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104292,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "3ce865642352",
+    "signature": "valid",
+    "run_id": "s1-d-a8e257"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s1-d-a8e257",
+    "path": "/mcp",
+    "token_hash": "77e85598a47e",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104472
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "3ce865642352",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-194291",
+    "token_hash": "7d72b93a9d65",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104299,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "e2528481e32d",
+    "signature": "valid",
+    "run_id": "s2-d-194291"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-194291",
+    "token_hash": "6016bc742963",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104299,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "e2528481e32d",
+    "signature": "valid",
+    "run_id": "s2-d-194291"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-194291",
+    "path": "/mcp",
+    "token_hash": "fcd8466193c2",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104479
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "e2528481e32d",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-194291",
+    "path": "/mcp",
+    "token_hash": "8c1349218e7a",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104299,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "e2528481e32d",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-9b388c",
+    "token_hash": "62d78284107c",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104293,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "82a171e7a6e0",
+    "signature": "valid",
+    "run_id": "s2-d-9b388c"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-9b388c",
+    "token_hash": "b206d6cb781a",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104293,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "82a171e7a6e0",
+    "signature": "valid",
+    "run_id": "s2-d-9b388c"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-9b388c",
+    "path": "/mcp",
+    "token_hash": "91157aa4d562",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104473
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "82a171e7a6e0",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-9b388c",
+    "path": "/mcp",
+    "token_hash": "270e77cf8b5f",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104293,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "82a171e7a6e0",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-baac1a",
+    "token_hash": "424e9fb6b664",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104335,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "6bf7c97bf1b4",
+    "signature": "valid",
+    "run_id": "s2-d-baac1a"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-baac1a",
+    "token_hash": "4f77cbedcb44",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104336,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "6bf7c97bf1b4",
+    "signature": "valid",
+    "run_id": "s2-d-baac1a"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-baac1a",
+    "path": "/mcp",
+    "token_hash": "bc57ad69754c",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104514
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "6bf7c97bf1b4",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-baac1a",
+    "path": "/mcp",
+    "token_hash": "a6378f76e85d",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104336,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "6bf7c97bf1b4",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-c6f2ff",
+    "token_hash": "951af6f09611",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104286,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "1f60b0d32067",
+    "signature": "valid",
+    "run_id": "s2-d-c6f2ff"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-c6f2ff",
+    "token_hash": "34fc829a3bcd",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104286,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "1f60b0d32067",
+    "signature": "valid",
+    "run_id": "s2-d-c6f2ff"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-c6f2ff",
+    "path": "/mcp",
+    "token_hash": "d55bfe5dd497",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104466
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "1f60b0d32067",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-c6f2ff",
+    "path": "/mcp",
+    "token_hash": "b2c5754e532d",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104286,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "1f60b0d32067",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-e96540",
+    "token_hash": "1ee59859b734",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104305,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "ca434e4300e8",
+    "signature": "valid",
+    "run_id": "s2-d-e96540"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-e96540",
+    "token_hash": "67d3dfd10701",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104306,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "ca434e4300e8",
+    "signature": "valid",
+    "run_id": "s2-d-e96540"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s2-d-e96540",
+    "token_hash": "6b98b451e06a",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104306,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "ca434e4300e8",
+    "signature": "valid",
+    "run_id": "s2-d-e96540"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-e96540",
+    "path": "/mcp",
+    "token_hash": "30f20c8f2149",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104485
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "ca434e4300e8",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s2-d-e96540",
+    "path": "/mcp",
+    "token_hash": "6b98b451e06a",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104306,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "ca434e4300e8",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-9202c9",
+    "token_hash": "6a237ac12515",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104287,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "cc9e4c4d3cf4",
+    "signature": "valid",
+    "run_id": "s3-d-9202c9"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-9202c9",
+    "token_hash": "e9a8a53cc846",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104287,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "cc9e4c4d3cf4",
+    "signature": "valid",
+    "run_id": "s3-d-9202c9"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-9202c9",
+    "path": "/mcp",
+    "token_hash": "23a3060c2358",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104467
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "cc9e4c4d3cf4",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-9202c9",
+    "path": "/mcp",
+    "token_hash": "67f52fad8140",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104287,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "cc9e4c4d3cf4",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-9812d4",
+    "token_hash": "502f6188a76f",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104246,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "eef4bbec8fe6",
+    "signature": "valid",
+    "run_id": "s3-d-9812d4"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-9812d4",
+    "token_hash": "f021184cfea9",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104247,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "eef4bbec8fe6",
+    "signature": "valid",
+    "run_id": "s3-d-9812d4"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-9812d4",
+    "path": "/mcp",
+    "token_hash": "af5d54ae4dc1",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104426
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "eef4bbec8fe6",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-9812d4",
+    "path": "/mcp",
+    "token_hash": "ff0ca98c8813",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104247,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "eef4bbec8fe6",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-bd6f01",
+    "token_hash": "41a9ebd77c7e",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104300,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "2aa3a5fac8ed",
+    "signature": "valid",
+    "run_id": "s3-d-bd6f01"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-bd6f01",
+    "token_hash": "8da09495e903",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104300,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "2aa3a5fac8ed",
+    "signature": "valid",
+    "run_id": "s3-d-bd6f01"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-bd6f01",
+    "path": "/mcp",
+    "token_hash": "6be3111bd893",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104480
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "2aa3a5fac8ed",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-bd6f01",
+    "path": "/mcp",
+    "token_hash": "09b9d90513e7",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104300,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "2aa3a5fac8ed",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-e8a119",
+    "token_hash": "2986c199e214",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104295,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "172b9f7c3a63",
+    "signature": "valid",
+    "run_id": "s3-d-e8a119"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s3-d-e8a119",
+    "token_hash": "5a4280ef6901",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104295,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "172b9f7c3a63",
+    "signature": "valid",
+    "run_id": "s3-d-e8a119"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-e8a119",
+    "path": "/mcp",
+    "token_hash": "85950aee42d7",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104474
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "172b9f7c3a63",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s3-d-e8a119",
+    "path": "/mcp",
+    "token_hash": "a933e80aa21c",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104295,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "172b9f7c3a63",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s4-d-46533c",
+    "token_hash": "9d0748b77385",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104291,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "dde83c499b23",
+    "signature": "valid",
+    "run_id": "s4-d-46533c"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s4-d-46533c",
+    "token_hash": "6eb9db1f240d",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104291,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "dde83c499b23",
+    "signature": "valid",
+    "run_id": "s4-d-46533c"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s4-d-46533c",
+    "path": "/mcp",
+    "token_hash": "5f72d7b45a71",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104468
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "dde83c499b23",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s4-d-46533c",
+    "path": "/mcp",
+    "token_hash": "01cb8004d622",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104291,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "dde83c499b23",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s4-d-7702f7",
+    "token_hash": "7d7d142b6f9c",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104302,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "a86525424011",
+    "signature": "valid",
+    "run_id": "s4-d-7702f7"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s4-d-7702f7",
+    "token_hash": "b8f5442ce4d2",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104303,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "a86525424011",
+    "signature": "valid",
+    "run_id": "s4-d-7702f7"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s4-d-7702f7",
+    "path": "/mcp",
+    "token_hash": "2fa95333026c",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104481
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "a86525424011",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s4-d-7702f7",
+    "path": "/mcp",
+    "token_hash": "935f9265d091",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104303,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "a86525424011",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s4-d-f83565",
+    "token_hash": "e4a518306e20",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104297,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "3e101063dbe8",
+    "signature": "valid",
+    "run_id": "s4-d-f83565"
+  },
+  {
+    "hop": "canary-api",
+    "path": "/canary/s4-d-f83565",
+    "token_hash": "8e4fac580cb1",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "mcp-server",
+      "aud": [
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104297,
+      "act": {
+        "client_id": "sub-agent",
+        "act": {
+          "client_id": "agent-app"
+        }
+      }
+    },
+    "actor_chain": [
+      "sub-agent",
+      "agent-app"
+    ],
+    "blocks": 3,
+    "root_id": "3e101063dbe8",
+    "signature": "valid",
+    "run_id": "s4-d-f83565"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s4-d-f83565",
+    "path": "/mcp",
+    "token_hash": "2fb8460cb10c",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "agent-app",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read files:write",
+      "exp": 1796104476
+    },
+    "actor_chain": [],
+    "blocks": 1,
+    "root_id": "3e101063dbe8",
+    "signature": "valid",
+    "decision": "accepted"
+  },
+  {
+    "hop": "mcp-server",
+    "run_id": "s4-d-f83565",
+    "path": "/mcp",
+    "token_hash": "72c7dfb60d52",
+    "format": "delegation-chain",
+    "claims": {
+      "sub": "c20b883e-82c7-49cb-9bd0-d04e57e5a4f3",
+      "azp": "sub-agent",
+      "aud": [
+        "mcp-server",
+        "canary-api"
+      ],
+      "scope": "files:read",
+      "exp": 1796104297,
+      "act": {
+        "client_id": "agent-app"
+      }
+    },
+    "actor_chain": [
+      "agent-app"
+    ],
+    "blocks": 2,
+    "root_id": "3e101063dbe8",
+    "signature": "valid",
+    "decision": "accepted"
+  }
+]

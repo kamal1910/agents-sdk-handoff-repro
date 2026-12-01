@@ -1,0 +1,142 @@
+[
+  {
+    "variant": "D",
+    "scenario": "S1",
+    "run_id": "s1-d-083d9c",
+    "error": null,
+    "signed_requests": 3,
+    "chain_blocks_at_specialist": 0
+  },
+  {
+    "variant": "D",
+    "scenario": "S2",
+    "run_id": "s2-d-c6f2ff",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S3",
+    "run_id": "s3-d-9202c9",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S4",
+    "run_id": "s4-d-46533c",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S1",
+    "run_id": "s1-d-a8e257",
+    "error": null,
+    "signed_requests": 3,
+    "chain_blocks_at_specialist": 0
+  },
+  {
+    "variant": "D",
+    "scenario": "S2",
+    "run_id": "s2-d-9b388c",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S3",
+    "run_id": "s3-d-e8a119",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S4",
+    "run_id": "s4-d-f83565",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S1",
+    "run_id": "s1-d-614804",
+    "error": null,
+    "signed_requests": 3,
+    "chain_blocks_at_specialist": 0
+  },
+  {
+    "variant": "D",
+    "scenario": "S2",
+    "run_id": "s2-d-194291",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S3",
+    "run_id": "s3-d-bd6f01",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S4",
+    "run_id": "s4-d-7702f7",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "N3",
+    "run_id": "n3-d-1796104183",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "variant": "D",
+    "scenario": "S2",
+    "run_id": "s2-d-e96540",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "check": "N3",
+    "variant": "D",
+    "decisions": [
+      [
+        "allow",
+        "ok"
+      ],
+      [
+        "allow",
+        "ok"
+      ]
+    ]
+  },
+  {
+    "check": "N2",
+    "variant": "D",
+    "captured": 403,
+    "reason": "{\"error\":\"delegation_denied\",\"reason\":\"caller is not the chain holder\"}",
+    "fresh_by_holder": 200
+  },
+  {
+    "check": "N4",
+    "variant": "D",
+    "admin_granted": false,
+    "forged": 403,
+    "forged_reason": "{\"error\":\"delegation_denied\",\"reason\":\"scope widened at hop 1\"}"
+  }
+]

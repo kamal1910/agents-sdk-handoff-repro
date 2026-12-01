@@ -1,0 +1,17 @@
+[
+  {
+    "variant": "D",
+    "scenario": "S2",
+    "run_id": "s2-d-baac1a",
+    "error": null,
+    "signed_requests": 6,
+    "chain_blocks_at_specialist": 2
+  },
+  {
+    "check": "N1",
+    "variant": "D",
+    "status": 403,
+    "reason": "{\"error\":\"delegation_denied\",\"reason\":\"expired at hop 0\"}",
+    "result": "pass"
+  }
+]

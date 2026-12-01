@@ -19,6 +19,7 @@ import base64
 import hashlib
 import json
 import os
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -63,6 +64,16 @@ def inspect_token(token, jwks_url=None):
     return rec
 
 
+def inspect_delegation_headers(headers):
+    """Variant D: verify and summarize a delegation chain (see teardowns/.../variant-d)."""
+    variant_d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             "teardowns", "01-openai-agents-sdk", "variant-d")
+    if variant_d not in sys.path:
+        sys.path.insert(0, variant_d)
+    from inspect_delegation import inspect_delegation
+    return inspect_delegation({k.lower(): v for k, v in headers.items()})
+
+
 def verify(token, jwks_url):
     try:
         import jwt  # PyJWT
@@ -89,7 +100,9 @@ class Recorder(BaseHTTPRequestHandler):
         entry["auth_scheme"] = scheme or None
         if token:
             entry.update(inspect_token(token.strip(), self.jwks_url))
-        hints = {h: self.headers[h] for h in USER_HINT_HEADERS if h in self.headers}
+        elif self.headers.get("x-delegation"):  # variant D: an Intersection Authority chain
+            entry.update(inspect_delegation_headers(self.headers))
+        hints ={h: self.headers[h] for h in USER_HINT_HEADERS if h in self.headers}
         if hints:
             entry["user_hint_headers"] = hints  # unsigned: scores Partial at most
         try:  # MCP JSON-RPC calls may carry _meta in params

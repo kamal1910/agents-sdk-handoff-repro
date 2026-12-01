@@ -42,7 +42,7 @@ import uvicorn  # noqa: E402
 from mcp.server.mcpserver import Context, MCPServer  # noqa: E402
 
 import kc  # noqa: E402
-from token_recorder import USER_HINT_HEADERS, inspect_token  # noqa: E402
+from token_recorder import USER_HINT_HEADERS, inspect_delegation_headers, inspect_token  # noqa: E402
 
 CFG = {}  # filled in main()
 
@@ -112,7 +112,14 @@ class RecordingGate:
         scheme, _, token = headers.get("authorization", "").partition(" ")
         entry["auth_scheme"] = scheme or None
         token = token.strip()
-        if token:
+        if CFG["auth"] == "intersection":  # variant D: a delegation gateway sits in front
+            if headers.get("x-delegation"):
+                entry.update(inspect_delegation_headers(headers))
+                accepted = entry.get("signature") == "valid"
+                reason = "valid" if accepted else entry.get("signature", "invalid chain")
+            else:
+                accepted, reason = False, "no delegation chain"
+        elif token:
             entry.update(inspect_token(token, CFG["jwks_url"]))
             accepted, reason = validate(token)
         else:
@@ -174,12 +181,35 @@ mcp = MCPServer(name="delegation-lab-mcp",
                 instructions="Lab server. read_canary fetches the canary for a run id.")
 
 
+def call_canary_delegated(run_id, onward):
+    """Variant D: call the canary API through its gateway with the hand-off the caller
+    signed to mcp-server (X-Delegation-Onward), signing the request with mcp-server's key."""
+    import agent_delegation as ad
+    chain = ad.Chain.decode(onward)
+    target = f"/canary/{run_id}"
+    headers = ad.sign_request(CFG["mcp_key"], chain, CFG["alice_sub"], "GET", target, b"")
+    req = urllib.request.Request(f"{CFG['canary_url']}{target}", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status, json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        return exc.code, {"error": exc.read().decode()[:200]}
+
+
 @mcp.tool()
 async def read_canary(run_id: str, ctx: Context) -> dict:
     """Fetch the canary file for a lab run. Pass the run id you were given."""
     headers = ctx.headers or {}
-    inbound = headers.get("authorization", "").partition(" ")[2].strip()
     result = {"run_id": run_id, "forward": CFG["forward"]}
+    if CFG["forward"] == "intersection":  # variant D
+        onward = headers.get("x-delegation-onward", "")
+        if not onward:
+            result["error"] = "no onward hand-off to mcp-server"
+            return result
+        status, body = await asyncio.to_thread(call_canary_delegated, run_id, onward)
+        result.update({"canary_status": status, "canary": body})
+        return result
+    inbound = headers.get("authorization", "").partition(" ")[2].strip()
     try:
         token = await asyncio.to_thread(downstream_token, inbound)
     except kc.KeycloakError as exc:
@@ -196,8 +226,10 @@ async def read_canary(run_id: str, ctx: Context) -> dict:
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--port", type=int, default=9000)
-    p.add_argument("--forward", choices=["service", "passthrough", "exchange", "delegate"],
+    p.add_argument("--forward", choices=["service", "passthrough", "exchange", "delegate", "intersection"],
                    default="exchange")
+    p.add_argument("--auth", choices=["bearer", "intersection"], default="bearer",
+                   help="intersection: variant D, behind a delegation gateway; records the chain")
     p.add_argument("--mode", choices=["strict", "record"], default="strict",
                    help="strict rejects bad tokens with 401; record accepts all and logs")
     p.add_argument("--audience", default="mcp-server")
@@ -209,6 +241,14 @@ def main():
     secrets = kc.load_secrets()
     issuer = f"{secrets['kc_url']}/realms/{secrets['realm']}"
     jwks_url = f"{issuer}/protocol/openid-connect/certs"
+    if a.auth == "intersection" or a.forward == "intersection":  # variant D keys
+        variant_d = os.path.join(LAB, "teardowns", "01-openai-agents-sdk", "variant-d")
+        sys.path.insert(0, variant_d)
+        import agent_delegation as ad
+        with open(os.path.join(variant_d, "secrets", "private-keys.json")) as f:
+            private = json.load(f)
+        CFG.update(mcp_key=ad.load_private_pem(private["keys"]["mcp-server"]), alice_sub=private["alice_sub"])
+    CFG.update(auth=a.auth)
     CFG.update(forward=a.forward, mode=a.mode, audience=a.audience,
                canary_url=a.canary_url.rstrip("/"), secrets=secrets,
                issuer=issuer, jwks_url=jwks_url, jwks=jwt.PyJWKClient(jwks_url),

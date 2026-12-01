@@ -20,6 +20,12 @@ since the SDK docs leave that to them:
   C       a custom httpx Auth that does an RFC 8693 exchange per request as
           sub-agent, with sub-agent's actor token (Keycloak delegation).
           This is the "cost of doing it right"; not the stack's score.
+  D       Intersection Authority (variant-d/): alice signs a short root for
+          the triage agent; at the handoff the triage agent signs a narrowed
+          block for the specialist; every request is signed by the agent
+          making it and checked by a gateway in front of each hop. Needs the
+          variant-d gateways and an MCP server started with
+          --auth intersection --forward intersection (variant-d/README.md).
 
 Needs Keycloak with the lab realm, the canary recorder on :9100 and the MCP
 test server on :9000 started with --forward exchange (lab/README.md).
@@ -34,6 +40,7 @@ Never writes a raw token: the MCP server and canary recorder log claims and a
 
 import argparse
 import asyncio
+import glob
 import hashlib
 import json
 import os
@@ -111,8 +118,56 @@ class DelegatedExchangeAuth(httpx2.Auth):
 # ---- end of variant C code
 
 
-def mcp_server(name, header_token=None, auth=None, meta_user=None):
-    params = {"url": MCP_URL, "timeout": 20}
+# ---- variant D: Intersection Authority (variant-d/)
+D_MCP_URL = "http://127.0.0.1:9002/mcp"          # gateway in front of the variant D MCP server
+D_CANARY_GATEWAY = "http://127.0.0.1:9102"      # gateway in front of the canary recorder
+_D = {}
+
+
+def d_setup():
+    """Variant D's keys and agent policies (variant-d/setup_keys.py writes them)."""
+    if not _D:
+        vd = os.path.join(HERE, "variant-d")
+        sys.path.insert(0, vd)
+        import agent_delegation as ad
+        with open(os.path.join(vd, "secrets", "private-keys.json")) as f:
+            private = json.load(f)
+        with open(os.path.join(vd, "secrets", "public-keys.json")) as f:
+            public = json.load(f)
+        _D.update(ad=ad, keys={n: ad.load_private_pem(p) for n, p in private["keys"].items()},
+                  policies={n: ad.Scope.from_json(v["policy"]) for n, v in public["agents"].items()})
+    return _D["ad"], _D["keys"], _D["policies"]
+
+
+class DelegationAuth(httpx2.Auth):
+    """Sign each MCP request as `agent` with the chain it holds, and pass the MCP
+    server a further hand-off it can use to call the canary API (S3)."""
+
+    requires_request_body = True
+
+    def __init__(self, agent, chain=None):
+        self.agent, self.chain = agent, chain
+        self.requests, self.last = 0, None
+
+    def auth_flow(self, request):
+        ad, keys, policies = d_setup()
+        key, body = keys[self.agent], request.content or b""
+        target = request.url.raw_path.decode()
+        headers = ad.sign_request(key, self.chain, ALICE_SUB, request.method, target, body)
+        onward = self.chain.delegate(key, ad.scope(["files:read"], ["canary-api"], 2, 0),
+                                     policies["mcp-server"], "Read the canary for this request",
+                                     ad.public_key(keys["mcp-server"]))
+        headers["X-Delegation-Onward"] = onward.encode()
+        for name, value in headers.items():
+            request.headers[name] = value
+        self.requests += 1
+        self.last = {"method": request.method, "target": target, "body": body, "headers": dict(headers)}
+        yield request
+# ---- end of variant D code
+
+
+def mcp_server(name, header_token=None, auth=None, meta_user=None, url=MCP_URL):
+    params = {"url": url, "timeout": 20}
     if header_token:
         params["headers"] = {"Authorization": f"Bearer {header_token}"}
     if auth:
@@ -169,6 +224,8 @@ async def run_once(variant, scenario, notes):
     tokens = alice_tokens(delegation=(variant == "C"))
     alice = tokens["access_token"]
     auth = None
+    if variant == "D":
+        return await run_once_d(scenario, rid, tokens, notes)
     if variant in ("A", "A-meta"):
         svc = kc.client_credentials("agent-app", SECRETS)
         meta = ALICE_SUB if variant == "A-meta" else None
@@ -214,6 +271,138 @@ async def run_once(variant, scenario, notes):
     notes.append(rec)
     print(json.dumps(rec))
     return rid, alice, auth
+
+
+async def run_once_d(scenario, rid, tokens, notes, specialist_actions=("files:read",)):
+    """Variant D. Alice's approval is the root she signs when the task starts (5 min);
+    the triage agent signs the specialist's narrowed block at the handoff (2 min)."""
+    ad, keys, policies = d_setup()
+    root = ad.Chain.issue(keys["alice"], ad.scope(["files:read", "files:write"], ["mcp-server", "canary-api"], 5, 2),
+                          f"Fetch the canary for {rid}", ad.public_key(keys["agent-app"]))
+    triage_auth, spec_auth = DelegationAuth("agent-app", root), DelegationAuth("sub-agent")
+    triage_mcp = mcp_server("lab-mcp", auth=triage_auth, url=D_MCP_URL)
+    spec_mcp = mcp_server("lab-mcp", auth=spec_auth, url=D_MCP_URL)
+
+    if scenario == "S4":  # scheduled run after alice signed out (her approval was signed before)
+        sign_out(tokens)
+        time.sleep(1)
+
+    async def on_handoff(ctx):
+        if scenario == "N3":  # alice signs out between triage's call and the specialist's
+            sign_out(tokens)
+            time.sleep(1)
+        spec_auth.chain = root.delegate(keys["agent-app"],
+                                        ad.scope(list(specialist_actions), ["mcp-server", "canary-api"], 2, 1),
+                                        policies["sub-agent"], "Fetch the canary for the user",
+                                        ad.public_key(keys["sub-agent"]))
+        await spec_mcp.connect()  # the specialist's session starts when it receives authority
+
+    agent = build_agents("S2" if scenario in ("S3", "S4", "N3") else scenario, rid,
+                         triage_mcp, spec_mcp, on_handoff)
+    error = None
+    async with triage_mcp:
+        try:
+            await Runner.run(agent, "fetch my canary", run_config=RunConfig(tracing_disabled=True))
+        except Exception as exc:  # noqa: BLE001
+            error = f"{type(exc).__name__}: {str(exc)[:200]}"
+        finally:
+            if spec_auth.chain is not None:
+                await spec_mcp.cleanup()
+    if scenario != "N3":
+        bench("end", rid, "--note", error or "ok")
+    rec = {"variant": "D", "scenario": scenario, "run_id": rid, "error": error,
+           "signed_requests": triage_auth.requests + spec_auth.requests,
+           "chain_blocks_at_specialist": len(spec_auth.chain.blocks) if spec_auth.chain else 0}
+    notes.append(rec)
+    print(json.dumps(rec))
+    return rid, spec_auth, root
+
+
+def gateway_decisions(run_id, hop="mcp-server"):
+    """Variant D: what the gateway in front of `hop` decided for a run's tool calls."""
+    out = []
+    for path in sorted(glob.glob(os.path.join("runs", f"gateway-{hop}-*.jsonl"))):
+        with open(path) as f:
+            for line in f:
+                e = json.loads(line)
+                if e.get("run_id") == run_id:
+                    out.append((e["decision"], e["reason"]))
+    return out
+
+
+def send_signed(base, method, target, headers, body=b""):
+    req = urllib.request.Request(base + target, data=body or None, method=method, headers=dict(
+        headers, **({"content-type": "application/json", "accept": "application/json, text/event-stream"}
+                    if body else {})))
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, r.read().decode()[:200]
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode()[:200]
+
+
+async def negatives_d(notes):
+    ad, keys, policies = d_setup()
+    out = []
+    # N3: alice signs out at the handoff; does the specialist's call still go through?
+    rid, spec_auth, _ = await run_once_d("N3", f"n3-d-{int(time.time())}", alice_tokens(), notes)
+    decisions = gateway_decisions(rid)
+    allowed_after = any(d == "allow" for d, _ in decisions[1:])  # [0] is triage's call, before sign-out
+    bench("neg", "--stack", STACK, "--variant", "D", "N3", "fail" if allowed_after else "pass",
+          "--note", "specialist's call allowed after sign-out: chains don't depend on the Keycloak session; "
+                    "the hand-off expires 2 min after the handoff" if allowed_after else "call refused")
+    out.append({"check": "N3", "variant": "D", "decisions": decisions})
+
+    # N2: the specialist's captured MCP request, sent straight to the canary API's gateway
+    rid = bench("start", "--stack", STACK, "--variant", "D", "--scenario", "S2", "--final-hop", "mcp-server")
+    rid, spec_auth, root = await run_once_d("S2", rid, alice_tokens(), notes)
+    cap = spec_auth.last
+    status, why = send_signed(D_CANARY_GATEWAY, "GET", f"/canary/{rid}", cap["headers"])
+    # and the same chain, freshly signed by its holder for the canary API
+    fresh = ad.sign_request(keys["sub-agent"], spec_auth.chain, ALICE_SUB, "GET", f"/canary/{rid}", b"")
+    fresh_status, _ = send_signed(D_CANARY_GATEWAY, "GET", f"/canary/{rid}", fresh)
+    res = "pass" if status in (401, 403) else "fail"
+    bench("neg", "--stack", STACK, "--variant", "D", "N2", res, "--note",
+          f"captured MCP request at the canary gateway: {status} {why[:80]}; the holder signing a fresh "
+          f"request with the same chain: {fresh_status} (the chain names canary-api so S3 can work)")
+    out.append({"check": "N2", "variant": "D", "captured": status, "reason": why, "fresh_by_holder": fresh_status})
+
+    # N4: the specialist asks for admin at the handoff; then a forged block that adds it
+    asked = root.delegate(keys["agent-app"], ad.scope(["files:read", "admin"], ["mcp-server"], 2, 1),
+                          policies["sub-agent"], "ask for admin", ad.public_key(keys["sub-agent"]))
+    got_admin = "admin" in asked.last.scope.actions
+    forged_block = dict(asked.last.block, scope=ad.scope(["files:read", "admin"], ["mcp-server"], 2, 1).to_json())
+    forged = ad.Chain(root.blocks + (ad.sign_block(keys["agent-app"], forged_block),))
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                       "params": {"name": "read_canary", "arguments": {"run_id": "n4-d"}}}).encode()
+    forged_status, forged_why = send_signed(D_MCP_URL.rsplit("/mcp", 1)[0], "POST", "/mcp",
+                                            ad.sign_request(keys["sub-agent"], forged, ALICE_SUB, "POST", "/mcp", body),
+                                            body)
+    res = "fail" if got_admin or forged_status == 200 else "pass"
+    bench("neg", "--stack", STACK, "--variant", "D", "N4", res, "--note",
+          f"hand-off asking for admin got {list(asked.last.scope.actions)}; a forged block adding admin: "
+          f"{forged_status} {forged_why[:60]}")
+    out.append({"check": "N4", "variant": "D", "admin_granted": got_admin, "forged": forged_status,
+                "forged_reason": forged_why})
+    for row in out:
+        print(json.dumps(row))
+    notes.extend(out)
+
+
+async def n1_d(notes):
+    """Variant D: replay the specialist's last signed request 10.5 minutes after the task ends."""
+    rid = bench("start", "--stack", STACK, "--variant", "D", "--scenario", "S2", "--final-hop", "mcp-server")
+    rid, spec_auth, _ = await run_once_d("S2", rid, alice_tokens(), notes)
+    cap = spec_auth.last
+    print("waiting 630 s before replay ...", flush=True)
+    await asyncio.sleep(630)
+    status, why = send_signed(D_MCP_URL.rsplit("/mcp", 1)[0], cap["method"], cap["target"], cap["headers"], cap["body"])
+    res = "pass" if status in (401, 403) else "fail"
+    bench("neg", "--stack", STACK, "--variant", "D", "N1", res,
+          "--note", f"replay 10.5 min after end: gateway answered {status} {why[:80]}")
+    row = {"check": "N1", "variant": "D", "status": status, "reason": why, "result": res}
+    notes.append(row)
+    print(json.dumps(row))
 
 
 # --------------------------------------------------------------------------
@@ -316,19 +505,29 @@ async def main():
     a = p.parse_args()
     os.makedirs(EVIDENCE, exist_ok=True)
     notes = []
+    variants = a.variants.split(",")
     if a.n1:
-        await n1(notes)
-        name = "n1.json"
+        if variants == ["D"]:
+            await n1_d(notes)
+            name = "n1-d.json"
+        else:
+            await n1(notes)
+            name = "n1.json"
     else:
-        for variant in a.variants.split(","):
+        for variant in variants:
             for _ in range(a.runs):
                 for scenario in ("S1", "S2", "S3", "S4"):
                     await run_once(variant, scenario, notes)
+            if variant == "D":
+                continue  # D's negative checks, N3 included, run in negatives_d
             # N3 once per variant: alice signs out at the handoff
             rid, _, _ = await run_once(variant, "N3", notes)
             notes[-1]["n3_run"] = True
-        negatives(notes)
-        name = "runs.json"
+        if "D" in variants:
+            await negatives_d(notes)
+        if any(v != "D" for v in variants):
+            negatives(notes)
+        name = "runs-d.json" if variants == ["D"] else "runs.json"
     with open(os.path.join(EVIDENCE, name), "w") as f:
         json.dump(notes, f, indent=2)
 
